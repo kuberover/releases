@@ -1,65 +1,65 @@
 # KubeRover
 
-Настольное приложение для работы с Kubernetes. Просматривайте ресурсы кластеров, редактируйте YAML-манифесты, читайте логи и открывайте терминал контейнера из одного окна.
+KubeRover is a desktop app for Kubernetes. Browse cluster resources, edit YAML manifests, read logs, and open a container shell from one window.
 
-**[Скачать последнюю версию](https://github.com/kuberover/releases/releases/latest)** · [Все выпуски](https://github.com/kuberover/releases/releases)
+**[Download the latest release](https://github.com/kuberover/releases/releases/latest)** · [All releases](https://github.com/kuberover/releases/releases)
 
-## Выберите сборку
+## Choose a build
 
-На странице выпуска откройте **Assets**. Архивы **Source code** содержат только материалы этой страницы.
+Open **Assets** on the release page. The **Source code** archives contain only the public README.
 
-| Система | Файл | Установка |
+| Platform | File | Installation |
 | --- | --- | --- |
-| Windows x64 | Portable EXE | Сохраните файл в удобную папку и запустите его. Для интерфейса нужен WebView2. |
-| macOS на Apple Silicon | ARM64 ZIP | Распакуйте архив и перенесите `KubeRover.app` в папку «Программы». |
-| Linux x64 и ARM64 | AppImage или DEB | Выберите x64 для x86_64 или arm64 для aarch64. Для AppImage разрешите запуск файла. Для DEB выполните `sudo apt install ./KubeRover-0.9.0-linux-x64.deb`, заменив x64 на arm64 при необходимости. Для хранения ключей нужен Secret Service. |
+| Windows x64 | Portable EXE | Save the file wherever you like and run it. The interface requires WebView2. |
+| macOS on Apple Silicon | ARM64 ZIP | Extract the archive and move `KubeRover.app` to Applications. |
+| Linux x64 and ARM64 | AppImage or DEB | Choose x64 for x86_64 or arm64 for aarch64. To run the AppImage, make it executable. To install the DEB, run `sudo apt install ./KubeRover-0.9.0-linux-x64.deb`, replacing x64 with arm64 if needed. Key storage requires Secret Service. |
 
-### Подпись и совместимость
+### Signing and compatibility
 
-- В **Windows** может появиться предупреждение, если компьютер не доверяет внутреннему центру сертификации ColibriLab, который выдал сертификат.
-- В **macOS** используется подпись ad hoc без нотариализации Apple. Gatekeeper может заблокировать запуск.
-- Сборки **Linux** подготовлены на Ubuntu 24.04. Для запуска AppImage может потребоваться FUSE 2.
+- **Windows** may display a warning if your computer does not trust the internal ColibriLab certificate authority that issued the signing certificate.
+- The **macOS** app has an ad hoc signature and has not been notarized by Apple. Gatekeeper may block it from opening.
+- **Linux** packages are built on Ubuntu 24.04. Running the AppImage may require FUSE 2.
 
-## Проверка загрузки
+## Verify your download
 
-Скачайте `SHA256SUMS.txt` из того же выпуска. Вычислите SHA-256 скачанного файла и сравните с соответствующей строкой. Вместо `FILE` укажите имя файла.
+Download `SHA256SUMS.txt` from the same release. Replace `FILE` with the name of the package you downloaded. Run the command for your platform and compare the SHA-256 hash with the entry for that package.
 
-| Система | Команда |
+| Platform | Command |
 | --- | --- |
 | Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\FILE` |
 | macOS | `shasum -a 256 FILE` |
 | Linux | `sha256sum FILE` |
 
-## Первый запуск и обновление
+## First launch and upgrades
 
-Для знакомства с интерфейсом кластер не нужен. Нажмите **F1**, чтобы открыть раздел руководства о текущем окне. Для подключения подготовьте kubeconfig из доверенного источника.
+You can explore the interface without a cluster. Press **F1** to open the guide for the current window. To connect to a cluster, use a kubeconfig file from a trusted source.
 
-Перед обновлением закройте предыдущую версию KubeRover. Приложение использует прежний профиль, подключения и настройки MCP.
+Close the previous version of KubeRover before upgrading. KubeRover reuses your profile, connections, and MCP settings.
 
-При обновлении с версии ниже 0.8.0 сохранённые группы и метки кластеров удаляются. Сами подключения сохраняются. Если нужны названия групп, запишите их до обновления.
+If you upgrade from a version earlier than 0.8.0, KubeRover removes saved cluster groups and labels. Your connections remain intact. Write down any group names you need before upgrading.
 
-При обновлении с версии ниже 0.7.0 настройки таблиц отдельных кластеров не переносятся. Настройте колонки, сортировку и перенос текста один раз для каждого вида таблицы.
+If you upgrade from a version earlier than 0.7.0, per-cluster table settings do not carry over. Configure columns, sorting, and text wrapping once for each table type.
 
-Первые 30 суток все функции доступны без лицензии. Затем лицензия нужна только для Cost Monitoring, Security Center, работы сервера MCP и диаграмм зависимостей. Права Kubernetes продолжают действовать.
+All features are available without a license for the first 30 days. After that, only Cost Monitoring, Security Center, the MCP server, and dependency diagrams require a license. Kubernetes permissions still apply.
 
-В 0.9.0 подсветка значений в свойствах и логах включена по умолчанию. Сохранённый выбор действует и после обновления. Во всех окнах логов используется один режим подсветки.
+In 0.9.0, highlighting is on by default in properties and logs. KubeRover keeps your saved preferences when you upgrade. All log windows share one highlighting setting.
 
-## Что нового в KubeRover 0.9.0
+## What's new in KubeRover 0.9.0
 
-### Диагностика
+### Diagnostics
 
-[feat] Откройте Incident Explorer из навигации, окна свойств или контекстного меню Pod или Deployment. На одной шкале времени можно сопоставить перезапуски контейнеров, доступность реплик и события Kubernetes с графиками CPU и памяти из Prometheus. Для Pod можно открыть в штатном окне все доступные логи Loki за выбранный интервал независимо от общего лимита строк. Записи появляются по мере загрузки. Если остановить загрузку, полученные строки останутся в окне.
+[feat] Open Incident Explorer from Navigation or from the properties or context menu of a Pod or Deployment. Compare container restarts, replica availability, and Kubernetes events with Prometheus CPU and memory charts on a single timeline. For a Pod, you can open all available Loki logs for the selected time range in the standard log viewer, regardless of the global line limit. Entries appear as they load. If you stop the download, the entries already loaded remain visible.
 
 ### Security Center
 
-[feat] В Security Center одно поле поиска одновременно проверяет текст ячеек, UID ресурса и digest образа. Достаточно ввести фрагмент значения. При переходе из свойств ресурса или рейтинга образов поле заполняется автоматически. Сводка и рейтинги пересчитываются с учётом поиска.
+[feat] Use a single search field in Security Center to find partial matches in cell text, resource UIDs, and image digests. Opening Security Center from resource properties or the image rankings fills in the search field automatically. The summary and rankings update to reflect the search results.
 
-### Таблицы и свойства
+### Tables and properties
 
-[feat] Наведите указатель на обрезанную ячейку, чтобы прочитать и скопировать её полный текст. Подсказки включены по умолчанию. Отключить их можно в разделе «Настройки → Общие → Таблицы и списки».
+[feat] Hover over a truncated table cell to read and copy its full text. Tooltips are on by default. You can turn them off under Settings → General → Tables and lists.
 
-[feat] Подсветка значений в окнах свойств теперь включена по умолчанию. Если вы уже выбрали режим подсветки, он сохранится.
+[feat] Value highlighting is now on by default in properties windows. KubeRover keeps your previous choice if you already selected a highlighting mode.
 
-### Логи
+### Logs
 
-[feat] Кнопка `{}` переключает подсветку сразу во всех окнах логов, включая Loki. Подсветка включена по умолчанию. Выбранный режим сохраняется после перезапуска.
+[feat] The `{}` button toggles highlighting across all log windows, including Loki. Highlighting is on by default. KubeRover remembers your choice after a restart.
